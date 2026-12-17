@@ -46,7 +46,7 @@ The measurements are local engineering benchmarks rather than a standardized pub
 
 ### 3.1 Main conclusions
 
-- **Best small-model serving result:** vLLM generated Qwen 2.5 1.5B at **102.71 tokens/sec**, compared with **60.16 tokens/sec** for the native Hugging Face baseline.
+- **Best small-model serving result:** vLLM generated Qwen 2.5 1.5B at **101.08 tokens/sec**, compared with **55.72 tokens/sec** for the native Hugging Face baseline.
 - **Best low-memory `llama.cpp` model format:** `IQ3_M` with an importance matrix used approximately **735 MB** and generated approximately **182.3 tokens/sec**, while retaining coherent output.
 - **Best standard quantization balance:** `Q4_K_M` reduced the Qwen model from approximately **2.92 GB** to approximately **0.91–1.10 GB** and increased generation speed from approximately **22.7** to **59–59.9 tokens/sec**.
 - **Practical KV-cache choice:** `q8_0` reduced cache memory substantially while preserving coherent output. `q4_0` produced severe degeneration in the 16k-context experiment.
@@ -69,18 +69,17 @@ The measurements are local engineering benchmarks rather than a standardized pub
 
 ## 4. Comparative Results
 
-### 4.1 Framework comparison: Qwen 2.5 1.5B
+#### 4.1 Framework comparison: Qwen 2.5 1.5B
 
-Prompt: “Explain the mechanics of paged attention in high performance systems.”  
-Output target: 64 generated tokens.
+December 17 single-request measurements. Prompt asks about paged attention. Output cap is 64 tokens.
 
-| Framework | Generation time | Throughput | Peak VRAM | Result |
-|---|---:|---:|---:|---|
-| Hugging Face native PyTorch | 1.0638 s | **60.16 tokens/sec** | **2.92 GB** | Stable baseline |
-| vLLM v1 engine | 0.6231 s | **102.71 tokens/sec** | ~3.20 GB | **1.71x faster than HF** |
-| SGLang | Not completed | Not measured | Not measured | Blocked by toolchain/JIT compatibility issues |
+| Framework | Time | Output tokens/s | Memory |
+|---|---:|---:|---|
+| Transformers | 1.1486 s | 55.72 | 2.92 GiB process allocator |
+| vLLM packaged replay | 0.6332 s | 101.08 | 6.14 GiB sampled device peak |
+| SGLang | 4.5875 s | 13.95 | Unavailable |
 
-The vLLM result is approximately 70.7% higher throughput than the Hugging Face result for this small model and test configuration.
+Transformers assumes 64 tokens. vLLM and SGLang count returned tokens. Timing and warm-up differ. SGLang may include compilation. Multi-user capacity remains unmeasured. [Scripts and methodology](https://github.com/yash6967/inference-under-load).
 
 ### 4.2 Weight quantization comparison: Qwen 2.5 1.5B
 

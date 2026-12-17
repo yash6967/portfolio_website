@@ -209,9 +209,9 @@
 
       <div class="diagnostic-timeline">
         <div class="diagnostic-item">
-          <div class="diagnostic-item-title">1. BEST SMALL-MODEL SERVING ENGINE</div>
+          <div class="diagnostic-item-title">1. SINGLE-REQUEST GENERATION</div>
           <p class="report-narrative" style="margin-bottom: 0;">
-            <strong>vLLM v1 Engine</strong> generated Qwen 2.5 1.5B at <strong>102.71 tokens/sec</strong>, outperforming native Hugging Face (<strong>60.16 tokens/sec</strong>) by <strong>70.7%</strong> (1.71x speedup) through continuous batching and PagedAttention.
+            On one offline Qwen2.5-1.5B-Instruct request, vLLM reported <strong>101.08 output tokens/s</strong>. Transformers reported 55.72 with a different timer. vLLM uses packaged replay throughput. Memory counters differ. Multi-user capacity remains unmeasured. <a href="https://github.com/yash6967/inference-under-load">View the baseline scripts and methodology</a>.
           </p>
         </div>
 
@@ -278,10 +278,10 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Qwen 1.5B High-Concurrency Serving</strong></td>
+              <td><strong>Qwen 1.5B Single-Request Generation</strong></td>
               <td class="font-mono">vLLM v1 (gpu_mem=0.80, max_len=2048)</td>
-              <td><span class="badge-status success">HIGHEST TPS</span></td>
-              <td>Delivers 102.71 TPS with continuous batching and efficient iteration-level scheduling.</td>
+              <td><span class="badge-status success">SINGLE REQUEST</span></td>
+              <td>Measured 101.08 output tokens/s on one offline request.</td>
             </tr>
             <tr>
               <td><strong>Qwen 1.5B Low-Memory Local CLI</strong></td>
@@ -344,29 +344,30 @@
           <tbody>
             <tr>
               <td><strong>Hugging Face Native PyTorch</strong></td>
-              <td class="font-mono">1.0638 s</td>
-              <td class="highlight-val">60.16 tok/s</td>
-              <td class="font-mono">2.92 GB</td>
+              <td class="font-mono">1.1486 s</td>
+              <td class="highlight-val">55.72 tok/s</td>
+              <td class="font-mono">2.92 GiB*</td>
               <td><span class="badge-status info">BASELINE</span> Stable, zero JIT friction, lacks continuous batching.</td>
             </tr>
             <tr>
               <td><strong>vLLM (v1 Engine)</strong></td>
-              <td class="font-mono">0.6231 s</td>
-              <td class="highlight-speedup">102.71 tok/s</td>
-              <td class="highlight-val">~3.20 GB</td>
-              <td><span class="badge-status success">1.71x FASTER</span> +70.7% throughput improvement via PagedAttention.</td>
+              <td class="font-mono">0.6332 s</td>
+              <td class="highlight-speedup">101.08 tok/s</td>
+              <td class="highlight-val">6.14 GiB*</td>
+              <td>One request. Engine startup excluded.</td>
             </tr>
             <tr>
               <td><strong>SGLang</strong></td>
-              <td class="font-mono text-muted">N/A</td>
-              <td class="font-mono text-muted">Blocked</td>
-              <td class="font-mono text-muted">N/A</td>
-              <td><span class="badge-status danger">INCOMPATIBLE</span> DeepGEMM requires NVCC &gt;= 12.9; SM 120 assertion failures.</td>
+              <td class="font-mono">4.5875 s</td>
+              <td class="font-mono">13.95 tok/s</td>
+              <td class="font-mono">Unavailable</td>
+              <td>First call with CUDA 13.4. Timing may include compilation.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
+      <p>Memory figures use different counters. Transformers reports process allocation. vLLM reports sampled device-wide peak. Timers and warm-up also differ.</p>
       <div class="code-dossier-box">
         <div class="code-dossier-header">
           <span>FRAMEWORK BENCHMARK SCRIPT // bench_vllm_qwen.py</span>

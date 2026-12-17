@@ -172,44 +172,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
   sections.forEach(section => observer.observe(section));
 
-  // 7. Copy Email to Clipboard
-  const emailCard = document.getElementById('email-copy-card');
-  const emailText = document.getElementById('email-address')?.textContent?.trim() || '';
-  const copyBtnText = document.getElementById('copy-btn-text');
-
-  emailCard?.addEventListener('click', async () => {
-    try {
-      if (navigator.clipboard && emailText) {
-        await navigator.clipboard.writeText(emailText);
-        if (copyBtnText) {
-          const original = copyBtnText.textContent;
-          copyBtnText.textContent = 'COPIED! ✓';
-          copyBtnText.style.color = '#3fc155';
-          setTimeout(() => {
-            copyBtnText.textContent = original;
-            copyBtnText.style.color = '';
-          }, 2000);
-        }
-      }
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  });
-
-  // 8. Contact Form Handling
-  const contactForm = document.getElementById('contact-form');
-  const formStatus = document.getElementById('form-status');
-
-  contactForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (formStatus) {
-      formStatus.className = 'form-status success';
-      formStatus.textContent = '✓ TRANSMISSION SENT. ACKNOWLEDGED.';
-      contactForm.reset();
-
-      setTimeout(() => {
-        formStatus.textContent = '';
-      }, 5000);
-    }
-  });
 });

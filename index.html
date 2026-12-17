@@ -414,7 +414,7 @@
                   LLM Inference Optimization: Frameworks, Advanced Quantization, 16k KV-Cache & Speculative Decoding
                 </h3>
                 <p class="exp-featured-summary">
-                  Consolidated engineering benchmarks on an NVIDIA RTX 5060 (8GB VRAM, Blackwell SM 120). Evaluated framework serving (vLLM at <strong>102.71 TPS</strong> vs HF at <strong>60.16 TPS</strong>), weight quantization down to 2.06 BPW (<strong>IQ3_M achieving ~735 MB</strong> with near-lossless fidelity vs <strong>IQ2_XXS collapse</strong>), KV-cache precision at 16k context (<strong>q8_0 halving memory safely</strong> vs q4_0 breakdown), speculative decoding (<strong>8.3x generation speedup to 189.4 TPS</strong>, 37x prompt ingestion), and diagnosed the 8GB architectural barrier with Llama 3.1 8B.
+                  Consolidated engineering benchmarks on an NVIDIA RTX 5060 (8GB VRAM, Blackwell SM 120). Measured single-request generation (vLLM at <strong>101.08 output tokens/s</strong> vs HF at <strong>55.72 TPS</strong>), weight quantization down to 2.06 BPW (<strong>IQ3_M achieving ~735 MB</strong> with near-lossless fidelity vs <strong>IQ2_XXS collapse</strong>), KV-cache precision at 16k context (<strong>q8_0 halving memory safely</strong> vs q4_0 breakdown), speculative decoding (<strong>8.3x generation speedup to 189.4 TPS</strong>, 37x prompt ingestion), and diagnosed the 8GB architectural barrier with Llama 3.1 8B.
                 </p>
               </div>
 
@@ -802,52 +802,12 @@
               <span class="tile-arrow">↗</span>
             </a>
 
-            <div class="contact-tile" id="email-copy-card" role="button" tabindex="0" title="Click to copy email address">
-              <div class="tile-left">
-                <div class="tile-icon">
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                </div>
-                <div class="tile-info">
-                  <span class="tile-label">DIRECT EMAIL</span>
-                  <span class="tile-val font-mono" id="email-address">yash.inference@example.com</span>
-                </div>
-              </div>
-              <span class="tile-copy-badge" id="copy-btn-text">COPY</span>
-            </div>
-
           </div>
-
-          <!-- Contact Form -->
-          <form class="contact-form-box" id="contact-form">
-            <h3 class="form-title">Send a Transmission</h3>
-            
-            <div class="form-group">
-              <label for="name" class="form-label">IDENTITY / NAME</label>
-              <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Dr. Alex Mercer" required>
-            </div>
-
-            <div class="form-group">
-              <label for="email" class="form-label">COMMUNICATION ADDRESS / EMAIL</label>
-              <input type="email" id="email" name="email" class="form-input" placeholder="e.g. alex@company.com" required>
-            </div>
-
-            <div class="form-group">
-              <label for="subject" class="form-label">SUBJECT</label>
-              <input type="text" id="subject" name="subject" class="form-input" placeholder="e.g. Inference Role Discussion" required>
-            </div>
-
-            <div class="form-group">
-              <label for="message" class="form-label">TRANSMISSION MESSAGE</label>
-              <textarea id="message" name="message" class="form-input form-textarea" rows="4" placeholder="Hi Yash, let's discuss low-latency model serving..." required></textarea>
-            </div>
-
-            <button type="submit" class="btn-lemma btn-lemma-primary form-btn-full">
-              <span>Send Message</span>
-              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            </button>
-
-            <div class="form-status" id="form-status"></div>
-          </form>
+          <div class="contact-form-box">
+            <h3 class="form-title">Get in touch</h3>
+            <p class="section-desc">For engineering roles, project questions or collaborations, send me a message on LinkedIn.</p>
+            <a class="btn-lemma btn-lemma-primary" href="https://www.linkedin.com/in/yash232/" target="_blank" rel="noopener noreferrer">Contact Yash on LinkedIn</a>
+          </div>
 
         </div>
 
