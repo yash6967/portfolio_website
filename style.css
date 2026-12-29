@@ -2513,3 +2513,137 @@ button, input, textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* 4-column metrics strip modifier (used by Experiment 02) */
+.exp-metrics-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Report Horizontal Bar Chart (Lemma Design Language) */
+.metric-bars-card {
+  background: var(--bg-surface);
+  border: 0.5px solid var(--border-line);
+  padding: 1.5rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.metric-bars-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--brand-purple);
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 0.5px solid var(--border-hairline);
+}
+
+.metric-bars {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.metric-bar-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 78px;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.metric-bar-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.metric-bar-track {
+  height: 16px;
+  background: rgba(117, 92, 254, 0.08);
+  border: 0.5px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.metric-bar-fill {
+  height: 100%;
+  background: var(--brand-purple);
+}
+
+.metric-bar-fill.best {
+  background: var(--status-success);
+}
+
+.metric-bar-fill.warn {
+  background: var(--status-error);
+}
+
+.metric-bar-val {
+  text-align: right;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.callout-box.callout-warning {
+  border-left-color: var(--status-warning);
+}
+
+.callout-box.callout-warning .callout-title {
+  color: var(--status-warning);
+}
+
+.report-list {
+  margin: 1rem 0 1.5rem 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.report-list li {
+  margin-bottom: 0.45rem;
+}
+
+.report-footnote {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: -0.75rem 0 1.5rem;
+  line-height: 1.55;
+}
+
+.report-subhead {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 2rem 0 0.75rem;
+}
+
+.report-inline-link {
+  color: var(--brand-purple);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.report-inline-link:hover {
+  color: var(--text-primary);
+}
+
+@media (max-width: 900px) {
+  .exp-metrics-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .exp-metrics-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-bar-row {
+    grid-template-columns: 76px 1fr 60px;
+    gap: 0.6rem;
+    font-size: 0.74rem;
+  }
+}

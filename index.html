@@ -480,6 +480,90 @@
               </div>
             </div>
           </article>
+
+          <!-- Experiment 2: Active & Live Featured Card -->
+          <article class="experiment-card-featured">
+            <div class="exp-featured-topbar">
+              <div class="exp-id-box">
+                <span class="pulse-dot"></span>
+                <span class="font-mono text-purple font-bold">EXP. 02 // COMPLETE &amp; DOCUMENTED</span>
+                <span class="exp-date font-mono">DECEMBER 2026</span>
+              </div>
+              <div class="exp-badge font-mono">
+                <span>FULL 7-PART DOSSIER</span>
+              </div>
+            </div>
+
+            <div class="exp-featured-body">
+              <div class="exp-header-meta">
+                <span class="project-cat-tag">[INFERENCE RESEARCH // QUALITY, REASONING &amp; LONG-CONTEXT]</span>
+                <h3 class="exp-featured-title">
+                  <a href="experiment-2.html" style="color: inherit; text-decoration: none;">Quantization Quality &amp; Reasoning Evaluation: Fidelity, GSM8K, 16k KV-Cache &amp; Speculative Decoding</a>
+                </h3>
+                <p class="exp-featured-summary">
+                  A controlled study of <code>Qwen2.5-1.5B-Instruct</code> GGUF formats (<code>F16</code>, <code>Q4_K_M</code>, <code>IQ3_M</code>, <code>IQ2_XXS</code>) with <code>llama.cpp</code> on an NVIDIA RTX 5060 (8GB VRAM, WSL2). Combines WikiText-2 perplexity and KL divergence, 1,319-question GSM8K math accuracy with paired bootstrap intervals, matched throughput and sampled memory peaks, synthetic 16k KV-cache retrieval, and speculative decoding with a <code>Qwen2.5-0.5B-Instruct</code> draft.
+                </p>
+              </div>
+
+              <!-- Hardware Telemetry Bar -->
+              <div class="exp-telemetry-strip font-mono">
+                <div class="telemetry-item">
+                  <span class="telemetry-k">GPU SILICON:</span>
+                  <span class="telemetry-v">NVIDIA RTX 5060 (8GB VRAM)</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">EVALUATION:</span>
+                  <span class="telemetry-v">Qwen2.5-1.5B (+0.5B draft)</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">BENCHMARKS:</span>
+                  <span class="telemetry-v">WikiText-2, GSM8K, 16k Retrieval</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">RUNTIME:</span>
+                  <span class="telemetry-v">llama.cpp (eb182d85c) / WSL2</span>
+                </div>
+              </div>
+
+              <!-- Key Metrics Grid -->
+              <div class="exp-metrics-grid">
+                <div class="exp-metric-cell">
+                  <span class="exp-metric-label">Q4_K_M DECODE SPEEDUP</span>
+                  <div class="exp-metric-num">2.28<span class="unit">×</span></div>
+                  <div class="exp-metric-sub">245.99 tok/s (TG128) · Sampled peak VRAM cut <strong>60.27%</strong> (3,504 → 1,392 MiB)</div>
+                </div>
+
+                <div class="exp-metric-cell">
+                  <span class="exp-metric-label">Q8_0 16K KV RETRIEVAL</span>
+                  <div class="exp-metric-num">75/75 <span class="unit">exact</span></div>
+                  <div class="exp-metric-sub">Matched F16 across synthetic 16k cases · 216 MiB lower peak vs F16 (Q4_0: 0/75)</div>
+                </div>
+
+                <div class="exp-metric-cell">
+                  <span class="exp-metric-label">Q4_K_M GSM8K FLEXIBLE Δ</span>
+                  <div class="exp-metric-num">−2.43 <span class="unit">pp</span></div>
+                  <div class="exp-metric-sub">46.78% vs 49.20% F16 (95% CI: [−5.08, +0.15]) · Strict: 44.43% vs 39.73%</div>
+                </div>
+              </div>
+
+              <div class="tech-tags" style="margin-bottom: 1.5rem;">
+                <span class="tag">llama.cpp</span>
+                <span class="tag">Q4_K_M / IQ3_M / IQ2_XXS</span>
+                <span class="tag">WikiText-2 KLD</span>
+                <span class="tag">GSM8K (lm-eval)</span>
+                <span class="tag">16k KV-Cache (Q8_0)</span>
+                <span class="tag">Speculative Decoding</span>
+                <span class="tag">RTX 5060</span>
+              </div>
+
+              <div class="exp-card-actions">
+                <a href="experiment-2.html" class="btn-lemma btn-lemma-primary">
+                  <span>Open Full Experiment Dossier</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <span class="exp-read-time font-mono text-muted">
+                  Includes 7 structured sections, PPL chart, paired GSM8K stats, 16k KV sweep &amp; Draft 2/5/8 tests
+                </span>
               </div>
             </div>
           </article>
@@ -492,23 +576,6 @@
 
           <div class="upcoming-experiments-grid">
             
-            <!-- Experiment 2 -->
-            <div class="experiment-card-queued">
-              <div class="exp-queued-topbar font-mono">
-                <span class="queued-id">EXP. 02 // QUEUED</span>
-                <span class="status-badge-queued">IN DESIGN</span>
-              </div>
-              <h4 class="queued-title">Speculative Decoding Verification & Latency Pruning</h4>
-              <p class="queued-desc">
-                Evaluating draft-target speculative decoding pairs (e.g. Qwen 2.5 0.5B draft + 7B target) on consumer GPU architectures to minimize Inter-Token Latency (ITL) under batch_size=1 constraints.
-              </p>
-              <div class="tech-tags" style="margin-bottom: 0;">
-                <span class="tag">Speculative Decoding</span>
-                <span class="tag">Draft Models</span>
-                <span class="tag">ITL Latency</span>
-              </div>
-            </div>
-
             <!-- Experiment 3 -->
             <div class="experiment-card-queued">
               <div class="exp-queued-topbar font-mono">
