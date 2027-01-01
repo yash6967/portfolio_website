@@ -32,7 +32,7 @@
       </div>
 
       <nav class="nav-links" id="nav-links">
-        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#projects" class="nav-link">Upcoming</a>
         <a href="#experiments" class="nav-link">Experiments</a>
         <a href="#skills" class="nav-link">Systems Stack</a>
         <a href="#about" class="nav-link">About</a>
@@ -129,7 +129,7 @@
             </p>
 
             <div class="hero-actions">
-              <a href="#projects" class="btn-lemma btn-lemma-primary">
+              <a href="#experiments" class="btn-lemma btn-lemma-primary">
                 <span>Explore Engineering Work</span>
                 <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </a>
@@ -197,46 +197,51 @@
       </div>
     </section>
 
-    <!-- Projects Section (Front & Center) -->
+    <!-- Projects Section (Upcoming Projects) -->
     <section class="section" id="projects">
       <div class="container">
         
         <div class="section-header">
-          <span class="section-tag">[ SECTION 01 // BENCHMARKS & WORK ]</span>
-          <h2 class="section-title">Inference Engineering Projects</h2>
+          <span class="section-tag">[ SECTION 01 // UPCOMING PROJECTS ]</span>
+          <h2 class="section-title">Upcoming Projects</h2>
           <p class="section-desc">
-            Production systems, serving architectures, quantization pipelines, and hardware memory optimizations.
+            Planned inference engineering builds, serving architectures, quantization pipelines, and hardware profiling suites currently on my roadmap.
           </p>
+          <div class="upcoming-section-note">
+            <span>STATUS: PLANNED &amp; NOT YET BUILT</span>
+            <span>//</span>
+            <a href="#experiments" class="text-purple">View Completed Experiments ↓</a>
+          </div>
         </div>
 
         <!-- Filter Bar -->
         <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">[ALL SYSTEMS]</button>
+          <button class="filter-btn active" data-filter="all">[ALL UPCOMING]</button>
           <button class="filter-btn" data-filter="serving">[MODEL SERVING]</button>
           <button class="filter-btn" data-filter="quantization">[QUANTIZATION]</button>
-          <button class="filter-btn" data-filter="benchmarking">[PROFILING & METRICS]</button>
+          <button class="filter-btn" data-filter="benchmarking">[PROFILING &amp; METRICS]</button>
         </div>
 
-        <!-- Projects Grid -->
+        <!-- Upcoming Projects Grid -->
         <div class="projects-grid" id="projects-grid">
 
-          <!-- Project 1 -->
-          <article class="project-card" data-category="serving">
+          <!-- Upcoming Project 1 -->
+          <article class="project-card project-card-upcoming" data-category="serving">
             <div class="project-topbar">
-              <span class="trace-id">TRACE-ID: vllm-llama3-serving-70b</span>
-              <span class="trace-metric">⚡ 3.2x Throughput</span>
+              <span class="trace-id">PLAN-ID: vllm-llama3-serving</span>
+              <span class="upcoming-status-chip">UPCOMING</span>
             </div>
             <div class="project-content">
-              <span class="project-cat-tag">[INF. 01 // SERVING ENGINES]</span>
+              <span class="project-cat-tag">[PLAN. 01 // SERVING ENGINES]</span>
               <h3 class="project-title">High-Throughput Distributed LLM Serving with vLLM</h3>
               <p class="project-desc">
-                Engineered a scalable model serving pipeline for Llama-3 using continuous batching and PagedAttention. Tuned KV cache allocation, sequence scheduling, and tensor parallelism to reduce Time-To-First-Token (TTFT) by 42% under high concurrency loads.
+                Planned serving pipeline exploring continuous batching and PagedAttention with Llama-3. Will investigate KV-cache allocation, sequence scheduling, and tensor parallelism to study Time-To-First-Token (TTFT) under concurrent load.
               </p>
               
               <div class="project-audit-box">
-                <div class="audit-row"><span class="audit-label">Audit:</span> <span class="audit-val">-42% TTFT under 64 concurrent requests</span></div>
-                <div class="audit-row"><span class="audit-label">Engine:</span> <span class="audit-val">vLLM + Ray Distributed Cluster</span></div>
-                <div class="audit-row"><span class="audit-label">Throughput:</span> <span class="audit-val">114 tokens/sec aggregate per GPU</span></div>
+                <div class="audit-row"><span class="audit-label">Status:</span> <span class="audit-val">Upcoming — not started</span></div>
+                <div class="audit-row"><span class="audit-label">Target Stack:</span> <span class="audit-val">vLLM + Ray Distributed Cluster</span></div>
+                <div class="audit-row"><span class="audit-label">Goal:</span> <span class="audit-val">Measure TTFT &amp; throughput under concurrency</span></div>
               </div>
 
               <div class="tech-tags">
@@ -248,33 +253,30 @@
               </div>
             </div>
             <div class="project-footer">
-              <a href="https://github.com/yash6967/" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                <span>View Source</span>
-              </a>
+              <span class="card-link secondary">In Roadmap</span>
               <a href="#contact" class="card-link secondary">
-                <span>Architecture Spec ↗</span>
+                <span>Discuss Plan ↗</span>
               </a>
             </div>
           </article>
 
-          <!-- Project 2 -->
-          <article class="project-card" data-category="quantization">
+          <!-- Upcoming Project 2 -->
+          <article class="project-card project-card-upcoming" data-category="quantization">
             <div class="project-topbar">
-              <span class="trace-id">TRACE-ID: quant-awq-gptq-eval-08</span>
-              <span class="trace-metric">📉 -63% VRAM Footprint</span>
+              <span class="trace-id">PLAN-ID: quant-awq-gptq-eval</span>
+              <span class="upcoming-status-chip">UPCOMING</span>
             </div>
             <div class="project-content">
-              <span class="project-cat-tag">[INF. 02 // MODEL COMPRESSION]</span>
-              <h3 class="project-title">Post-Training Quantization (AWQ & GPTQ) Benchmark Suite</h3>
+              <span class="project-cat-tag">[PLAN. 02 // MODEL COMPRESSION]</span>
+              <h3 class="project-title">Post-Training Quantization (AWQ &amp; GPTQ) Benchmark Suite</h3>
               <p class="project-desc">
-                Comprehensive evaluation of 4-bit and 8-bit weight quantization schemes across 7B and 8B parameter models. Measured WikiText-2 perplexity degradation against FP16 baselines and benchmarked memory footprint reduction, enabling deployment on consumer-grade hardware.
+                Planned evaluation of 4-bit and 8-bit weight quantization schemes across 7B and 8B parameter models, comparing WikiText-2 perplexity against FP16 baselines and measuring memory savings on consumer hardware.
               </p>
               
               <div class="project-audit-box">
-                <div class="audit-row"><span class="audit-label">VRAM Delta:</span> <span class="audit-val">16GB (FP16) → 5.8GB (INT4)</span></div>
-                <div class="audit-row"><span class="audit-label">Perplexity:</span> <span class="audit-val">&lt; 0.12 degradation on WikiText-2</span></div>
-                <div class="audit-row"><span class="audit-label">Speedup:</span> <span class="audit-val">1.85x token generation speedup</span></div>
+                <div class="audit-row"><span class="audit-label">Status:</span> <span class="audit-val">Upcoming — not started</span></div>
+                <div class="audit-row"><span class="audit-label">Scope:</span> <span class="audit-val">AWQ &amp; GPTQ across 7B / 8B models</span></div>
+                <div class="audit-row"><span class="audit-label">Goal:</span> <span class="audit-val">Compare VRAM footprint, PPL &amp; decode speed</span></div>
               </div>
 
               <div class="tech-tags">
@@ -286,33 +288,30 @@
               </div>
             </div>
             <div class="project-footer">
-              <a href="https://github.com/yash6967/" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                <span>View Source</span>
-              </a>
+              <span class="card-link secondary">In Roadmap</span>
               <a href="#contact" class="card-link secondary">
-                <span>Benchmark Data ↗</span>
+                <span>Discuss Plan ↗</span>
               </a>
             </div>
           </article>
 
-          <!-- Project 3 -->
-          <article class="project-card" data-category="serving">
+          <!-- Upcoming Project 3 -->
+          <article class="project-card project-card-upcoming" data-category="serving">
             <div class="project-topbar">
-              <span class="trace-id">TRACE-ID: triton-grpc-ensemble-pipe</span>
-              <span class="trace-metric">🚀 p99 &lt; 18ms SLA</span>
+              <span class="trace-id">PLAN-ID: triton-grpc-ensemble</span>
+              <span class="upcoming-status-chip">UPCOMING</span>
             </div>
             <div class="project-content">
-              <span class="project-cat-tag">[INF. 03 // ENTERPRISE SERVING]</span>
-              <h3 class="project-title">Multi-Model Serving Pipeline with Triton & ONNX Runtime</h3>
+              <span class="project-cat-tag">[PLAN. 03 // ENTERPRISE SERVING]</span>
+              <h3 class="project-title">Multi-Model Serving Pipeline with Triton &amp; ONNX Runtime</h3>
               <p class="project-desc">
-                Engineered an enterprise inference microservice using NVIDIA Triton Inference Server. Configured dynamic batching queues, model ensembling, and FP16 tensor acceleration for embedding and reranking models with strict p99 latency constraints.
+                Planned inference microservice using NVIDIA Triton Inference Server with dynamic batching queues, model ensembling, and FP16 acceleration for embedding and reranking workloads under latency targets.
               </p>
               
               <div class="project-audit-box">
-                <div class="audit-row"><span class="audit-label">Protocol:</span> <span class="audit-val">gRPC with zero-copy shared memory</span></div>
-                <div class="audit-row"><span class="audit-label">Batching:</span> <span class="audit-val">Dynamic batching (max_queue_delay: 5ms)</span></div>
-                <div class="audit-row"><span class="audit-label">Concurrency:</span> <span class="audit-val">Multiple model instances per GPU core</span></div>
+                <div class="audit-row"><span class="audit-label">Status:</span> <span class="audit-val">Upcoming — not started</span></div>
+                <div class="audit-row"><span class="audit-label">Protocol:</span> <span class="audit-val">gRPC with dynamic batching queues</span></div>
+                <div class="audit-row"><span class="audit-label">Goal:</span> <span class="audit-val">Evaluate ensemble throughput &amp; p99 latency</span></div>
               </div>
 
               <div class="tech-tags">
@@ -324,33 +323,30 @@
               </div>
             </div>
             <div class="project-footer">
-              <a href="https://github.com/yash6967/" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                <span>View Source</span>
-              </a>
+              <span class="card-link secondary">In Roadmap</span>
               <a href="#contact" class="card-link secondary">
-                <span>Deployment Trace ↗</span>
+                <span>Discuss Plan ↗</span>
               </a>
             </div>
           </article>
 
-          <!-- Project 4 -->
-          <article class="project-card" data-category="benchmarking">
+          <!-- Upcoming Project 4 -->
+          <article class="project-card project-card-upcoming" data-category="benchmarking">
             <div class="project-topbar">
-              <span class="trace-id">TRACE-ID: nsight-kernel-roofline-trace</span>
-              <span class="trace-metric">📊 Roofline Saturation</span>
+              <span class="trace-id">PLAN-ID: nsight-kernel-roofline</span>
+              <span class="upcoming-status-chip">UPCOMING</span>
             </div>
             <div class="project-content">
-              <span class="project-cat-tag">[INF. 04 // HARDWARE PROFILING]</span>
-              <h3 class="project-title">GPU Kernel & Memory Profiling Suite (Nsight & PyTorch)</h3>
+              <span class="project-cat-tag">[PLAN. 04 // HARDWARE PROFILING]</span>
+              <h3 class="project-title">GPU Kernel &amp; Memory Profiling Suite (Nsight &amp; PyTorch)</h3>
               <p class="project-desc">
-                Profiled transformer attention layers to diagnose memory-bound bottlenecks versus compute-bound operations. Implemented FlashAttention-2 integrations and documented roofline analysis showing HBM2e bandwidth utilization on NVIDIA GPUs.
+                Planned profiling study of transformer attention layers to diagnose memory-bound vs compute-bound bottlenecks, test FlashAttention-2 integrations, and document roofline bandwidth utilization on NVIDIA GPUs.
               </p>
               
               <div class="project-audit-box">
-                <div class="audit-row"><span class="audit-label">Speedup:</span> <span class="audit-val">2.1x vs standard Eager PyTorch Attention</span></div>
-                <div class="audit-row"><span class="audit-label">Profiling:</span> <span class="audit-val">Nsight Systems timeline & CUDA API trace</span></div>
-                <div class="audit-row"><span class="audit-label">Bottleneck:</span> <span class="audit-val">SRAM tiling resolved global memory spill</span></div>
+                <div class="audit-row"><span class="audit-label">Status:</span> <span class="audit-val">Upcoming — not started</span></div>
+                <div class="audit-row"><span class="audit-label">Profiling:</span> <span class="audit-val">Nsight Systems &amp; PyTorch Profiler traces</span></div>
+                <div class="audit-row"><span class="audit-label">Goal:</span> <span class="audit-val">Roofline &amp; SRAM tiling bottleneck analysis</span></div>
               </div>
 
               <div class="tech-tags">
@@ -362,12 +358,9 @@
               </div>
             </div>
             <div class="project-footer">
-              <a href="https://github.com/yash6967/" target="_blank" rel="noopener noreferrer" class="card-link">
-                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                <span>View Source</span>
-              </a>
+              <span class="card-link secondary">In Roadmap</span>
               <a href="#contact" class="card-link secondary">
-                <span>Profiling Report ↗</span>
+                <span>Discuss Plan ↗</span>
               </a>
             </div>
           </article>

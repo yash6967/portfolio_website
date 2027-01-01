@@ -811,6 +811,42 @@ button, input, textarea {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
 }
 
+/* Upcoming / Planned Project Card */
+.project-card-upcoming {
+  border-style: dashed;
+  opacity: 0.9;
+}
+
+.project-card-upcoming:hover {
+  border-style: solid;
+  border-color: var(--brand-purple);
+  opacity: 1;
+}
+
+.upcoming-status-chip {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background: var(--bg-plate-subtle);
+  border: 0.5px solid var(--border-hairline);
+  padding: 0.15rem 0.5rem;
+}
+
+.upcoming-section-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 0.5px dashed var(--border-line);
+  padding: 0.45rem 0.85rem;
+  margin-top: 1rem;
+}
+
 .project-topbar {
   display: flex;
   align-items: center;
